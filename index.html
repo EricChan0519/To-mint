@@ -251,7 +251,6 @@ const SL={th:build('#letter-th'),zh:build('#letter-zh')};
 ['p1.jpg','p2.jpg','p3.jpg','p4.jpg','p5.jpg'].forEach(s=>{const i=new Image();i.src=s});
 
 let lang='th';
-try{const s=localStorage.getItem('tomint-lang');if(s==='zh'||s==='th')lang=s}catch(e){}
 
 const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const chunks=t=>lang==='zh'?(t.match(/[^，。；！？、：]+[，。；！？、：」]*/g)||[t]):t.split(/\s+/);
@@ -294,7 +293,6 @@ function toBye(){show('bye');const b=$('#bye');b.classList.remove('go');void b.o
 
 function setLang(l){
   lang=l; root.lang=l==='zh'?'zh-Hant':'th'; root.dataset.lang=l;
-  try{localStorage.setItem('tomint-lang',l)}catch(e){}
   document.querySelectorAll('#lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
   document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T[l][e.dataset.t]);
   $('#letter-th').hidden=l!=='th'; $('#letter-zh').hidden=l!=='zh';
